@@ -1,0 +1,55 @@
+@use "tokens" as *;
+
+// Spacers above the column and below it (the footer). Figma centres the
+// mobile column, and on tablet and desktop leaves 133px above and 195px below
+body::before {
+  content: "";
+  flex: 1 0 0;
+  min-height: 32px;
+}
+
+.generator {
+  display: grid;
+  gap: 16px;
+  width: min(100% - 32px, 343px);
+  margin-inline: auto;
+
+  @media (min-width: $tablet) {
+    gap: 24px;
+    width: 540px;
+  }
+}
+
+.generator__title {
+  font-size: $fs-4;
+  line-height: 1.25;
+  text-align: center;
+  color: $grey-600;
+
+  @media (min-width: $tablet) {
+    margin-bottom: 8px; // 32px to the password box with the 24px gap
+    font-size: $fs-2;
+    line-height: 1.3333; // 32px
+  }
+}
+
+.options {
+  display: grid;
+  gap: 32px;
+  padding: 16px;
+  background-color: $grey-800;
+
+  @media (min-width: $tablet) {
+    padding: 24px 32px 41px; // the Figma panel is 528px tall
+  }
+}
+
+// Strength and Generate sit closer together on mobile
+.actions {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: $tablet) {
+    gap: 32px;
+  }
+}

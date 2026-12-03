@@ -1,0 +1,43 @@
+@use "tokens" as *;
+
+.sets {
+  display: grid;
+  gap: 16px;
+}
+
+.sets__option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+  line-height: 1.3125; // 21px rows, as in the mobile design
+  cursor: pointer;
+
+  @media (min-width: $tablet) {
+    gap: 24px;
+    font-size: $fs-3;
+    line-height: 1.3333; // 24px
+  }
+}
+
+// A real checkbox, restyled: the tick is the supplied icon
+.sets__checkbox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  background: transparent no-repeat center;
+  border: 2px solid $grey-200;
+  appearance: none;
+  cursor: pointer;
+
+  .sets__option:hover & {
+    border-color: $green-200;
+  }
+
+  &:checked {
+    background-color: $green-200;
+    background-image: url("../../assets/images/icon-check.svg");
+    border-color: $green-200;
+  }
+}

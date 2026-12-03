@@ -1,0 +1,26 @@
+@use "tokens" as *;
+
+.generate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 16px;
+  text-transform: uppercase;
+  color: $grey-800;
+  background-color: $green-200;
+  border: 2px solid $green-200;
+
+  &:hover {
+    color: $green-200;
+    background-color: transparent;
+  }
+
+  @media (min-width: $tablet) {
+    gap: 24px;
+    min-height: 65px;
+    font-size: $fs-3;
+    line-height: 1.3333;
+  }
+}

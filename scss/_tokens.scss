@@ -1,0 +1,24 @@
+// Colours, type and spacing from the Figma file's variables
+$grey-950: #08070b;
+$grey-850: #18171f;
+$grey-800: #24232c;
+$grey-600: #817d92;
+$grey-200: #e6e5ea;
+$green-200: #a4ffaf;
+$red: #f64a4a;
+$orange: #fb7c58;
+$yellow: #f8cd65;
+$white: #fff;
+$gradient: linear-gradient(to right, #14131b, $grey-950);
+
+$font: "JetBrains Mono", monospace;
+$bold: 700;
+
+// Figma text presets (size / line height)
+$fs-1: 2rem; // 32 / 42
+$fs-2: 1.5rem; // 24 / 32
+$fs-3: 1.125rem; // 18 / 24
+$fs-4: 1rem; // 16 / 20
+
+// Breakpoint in em, so it follows the user's text size
+$tablet: 37.5em; // 600px: room for the 540px column

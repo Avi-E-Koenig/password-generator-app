@@ -1,0 +1,86 @@
+@use "sass:list";
+@use "tokens" as *;
+
+// Colour and number of filled bars for each rating
+$levels: (
+  "too-weak": (
+    $red,
+    1,
+  ),
+  "weak": (
+    $orange,
+    2,
+  ),
+  "medium": (
+    $yellow,
+    3,
+  ),
+  "strong": (
+    $green-200,
+    4,
+  ),
+);
+
+.strength {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 56px;
+  padding: 14px 16px;
+  background-color: $grey-850;
+
+  @media (min-width: $tablet) {
+    min-height: 72px;
+    padding: 20px 32px;
+  }
+}
+
+.strength__label {
+  text-transform: uppercase;
+  color: $grey-600;
+
+  @media (min-width: $tablet) {
+    font-size: $fs-3;
+    line-height: 1.3333;
+  }
+}
+
+.strength__value {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.strength__text {
+  font-size: $fs-3;
+  line-height: 1.3333; // 24px
+  text-transform: uppercase;
+
+  @media (min-width: $tablet) {
+    font-size: $fs-2;
+  }
+}
+
+.strength__bars {
+  display: flex;
+  gap: 8px;
+}
+
+.strength__bar {
+  width: 10px;
+  height: 28px;
+  border: 2px solid $grey-200;
+}
+
+@each $level, $settings in $levels {
+  $colour: list.nth($settings, 1);
+  $count: list.nth($settings, 2);
+
+  .strength[data-level="#{$level}"] .strength__bar:nth-child(-n + #{$count}) {
+    background-color: $colour;
+    border-color: $colour;
+  }
+}

@@ -1,0 +1,73 @@
+@use "tokens" as *;
+
+.output {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px;
+  background-color: $grey-800;
+
+  @media (min-width: $tablet) {
+    min-height: 80px;
+    padding: 16px 32px;
+  }
+}
+
+.output__password {
+  flex: 1;
+  min-width: 0;
+  font-size: $fs-2;
+  line-height: 1.3333; // 32px
+  overflow-wrap: anywhere;
+
+  // Placeholder before the first password
+  &[data-empty] {
+    opacity: 0.25;
+  }
+
+  @media (min-width: $tablet) {
+    font-size: $fs-1;
+    line-height: 1.3125; // 42px
+  }
+}
+
+.output__copied {
+  font-size: $fs-4;
+  text-transform: uppercase;
+  color: $green-200;
+
+  @media (min-width: $tablet) {
+    font-size: $fs-3;
+  }
+}
+
+.output__copy {
+  flex-shrink: 0;
+  padding: 0;
+  color: $green-200;
+  background: none;
+  border: 0;
+
+  svg {
+    width: 17.5px;
+    height: 20px;
+
+    @media (min-width: $tablet) {
+      width: 21px;
+      height: 24px;
+    }
+  }
+
+  &:hover {
+    color: $white;
+  }
+
+  &[aria-disabled="true"] {
+    cursor: default;
+
+    &:hover {
+      color: $green-200;
+    }
+  }
+}
