@@ -33,6 +33,8 @@ const strengthBox = getElement<HTMLElement>("#strength");
 const strengthText = getElement<HTMLElement>("#strength-text");
 const status = getElement<HTMLParagraphElement>("#status");
 
+const PLACEHOLDER = "P4$5W0rD!";
+
 let currentPassword = "";
 
 function isSetName(name: string): name is SetName {
@@ -63,6 +65,17 @@ function showPassword(password: string): void {
   copiedText.hidden = true;
 }
 
+// Back to the design's Empty state, so an old result can't pass for the new settings
+function showEmpty(): void {
+  currentPassword = "";
+  passwordText.textContent = PLACEHOLDER;
+  passwordText.setAttribute("data-empty", "");
+  copyButton.disabled = true;
+  copiedText.hidden = true;
+  strengthBox.dataset.level = "none";
+  strengthText.textContent = "";
+}
+
 function showStrength(strength: Strength): void {
   strengthBox.dataset.level = strength;
   strengthText.textContent = STRENGTH_LABELS[strength];
@@ -81,6 +94,7 @@ function handleGenerate(event: SubmitEvent): void {
 
   const problem = missingSettings(length, sets);
   if (problem) {
+    showEmpty();
     status.textContent = problem;
     return;
   }

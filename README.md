@@ -75,7 +75,7 @@ npm run serve
 
 - **The page opens in the design's Empty state:** length 0, nothing ticked, the dimmed `P4$5W0rD!` placeholder, and no strength rating.
 - **The slider runs from 0 to 20.** The design shows 10 at the halfway point.
-- **Nothing to generate.** With length 0 or no character type ticked, Generate leaves the password as it is and a screen-reader status says what is missing. The design has no visible error state, so I didn't add one.
+- **Nothing to generate.** With length 0 or no character type ticked, Generate returns to the design's Empty state (dimmed placeholder, no rating, Copy disabled), so an older password can't be mistaken for one matching the new settings. A screen-reader status says what is missing. The design has no error message, so I didn't add one.
 - **Every ticked type appears.** One character from each ticked set is placed first, then the rest come from all ticked sets, then everything is shuffled. If the password is shorter than the number of ticked sets (say length 2 with all four ticked), not every type can fit, so every character is drawn from the whole pool. That keeps it consistent with how strength is calculated.
 - **Strength is measured in bits of entropy:** length × log2(number of possible characters). Under 28 bits is too weak, under 36 weak, under 60 medium, and 60 or more strong. The design's example, 10 characters from letters and numbers (59.5 bits), comes out Medium, as shown.
 - **The rating describes the last generated password**, so it doesn't change while you move the slider.
@@ -129,7 +129,7 @@ The final order is a Fisher–Yates shuffle, which makes every order equally lik
 ### Known trade-offs
 
 - The empty-state placeholder (`P4$5W0rD!` at 25% opacity) has a 2.08:1 contrast ratio. I kept the design's look; it is a placeholder, not content.
-- Without a visible error state, sighted users get no message when they press Generate with nothing selected; only screen readers hear the status.
+- Without an error message, sighted users see the page return to its empty state when they press Generate with nothing selected, but not why; only screen readers hear the reason.
 
 ### Continued development
 
