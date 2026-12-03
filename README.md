@@ -39,7 +39,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Password generator on Frontend Mentor](https://www.frontendmentor.io/solutions/password-generator-with-sass-typescript-web-crypto-and-entropy-f7PtdW3gxl)
 - Repository URL: [github.com/Avi-E-Koenig/password-generator-app](https://github.com/Avi-E-Koenig/password-generator-app)
 - Live Site URL: [avi-e-koenig.github.io/password-generator-app](https://avi-e-koenig.github.io/password-generator-app/)
 
