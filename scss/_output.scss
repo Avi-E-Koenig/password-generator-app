@@ -63,7 +63,8 @@
     color: $white;
   }
 
-  &[aria-disabled="true"] {
+  // Before the first password. The design keeps the icon green here
+  &:disabled {
     cursor: default;
 
     &:hover {

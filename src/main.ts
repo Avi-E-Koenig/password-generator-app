@@ -59,7 +59,7 @@ function showPassword(password: string): void {
   currentPassword = password;
   passwordText.textContent = password;
   passwordText.removeAttribute("data-empty");
-  copyButton.setAttribute("aria-disabled", "false");
+  copyButton.disabled = false;
   copiedText.hidden = true;
 }
 
@@ -92,7 +92,6 @@ function handleGenerate(event: SubmitEvent): void {
 }
 
 async function handleCopy(): Promise<void> {
-  if (!currentPassword) return;
   try {
     await navigator.clipboard.writeText(currentPassword);
     copiedText.hidden = false;
