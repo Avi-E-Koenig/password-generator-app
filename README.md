@@ -1,22 +1,31 @@
-# Frontend Mentor - Password generator app
+# Frontend Mentor - Password generator app solution
 
-![Design preview for the Password generator app coding challenge](./preview.jpg)
+This is a solution to the [Password generator app challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/password-generator-app-Mr8CLycqjh). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Known trade-offs](#known-trade-offs)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+A password generator: pick a length and the kinds of characters to use, press Generate, and copy the result. A strength meter rates each password.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this password generator app and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - Generate a password based on the selected inclusion options
 - Copy the generated password to the computer's clipboard
@@ -24,83 +33,113 @@ Your users should be able to:
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![Password generator at desktop width: a 10-character password rated Medium](./screenshot.jpg)
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share the Figma design file with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/password-generator-app](https://github.com/Avi-E-Koenig/password-generator-app)
+- Live Site URL: [avi-e-koenig.github.io/password-generator-app](https://avi-e-koenig.github.io/password-generator-app/)
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized. Some are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+## My process
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+Colours, type, spacing and every state (empty, filled, hover, copied) come from the Figma file. The layout matches the Figma frames to the pixel at 375px, 768px and 1440px.
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5: a form with a native range slider, real checkboxes in a `<fieldset>`, and a submit button
+- Sass (modules, tokens, and an `@each` loop for the strength levels)
+- TypeScript in strict mode, compiled to ES modules, with no framework
+- The Web Crypto API (`crypto.getRandomValues`) and the Clipboard API
+- The self-hosted JetBrains Mono variable font from the starter files
+- GitHub Actions to build and deploy to GitHub Pages
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### Running it locally
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+The compiled CSS and JS go to `build/`, which the supplied `.gitignore` already ignores, so build them first. The page loads ES modules, which browsers block on `file://`, so it needs a local server:
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```bash
+npm ci
+npm run build
+npm run serve
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+`npm run build` compiles `scss/main.scss` to `build/css/main.css`, and `src/*.ts` to `build/js/*.js` with `tsc --target ES2022 --lib ES2022,DOM,DOM.Iterable --outDir build/js` (the same settings as `tsconfig.json`).
 
-## Building your project
+### Decisions the design left open
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+- **The page opens in the design's Empty state:** length 0, nothing ticked, the dimmed `P4$5W0rD!` placeholder, and no strength rating.
+- **The slider runs from 0 to 20.** The design shows 10 at the halfway point.
+- **Nothing to generate.** With length 0 or no character type ticked, Generate leaves the password as it is and a screen-reader status says what is missing. The design has no visible error state, so I didn't add one.
+- **Every ticked type appears.** One character from each ticked set is placed first (when the length allows), then the rest come from all ticked sets, then everything is shuffled.
+- **Strength is measured in bits of entropy:** length × log2(number of possible characters). Under 28 bits is too weak, under 36 weak, under 60 medium, and 60 or more strong. The design's example, 10 characters from letters and numbers (59.5 bits), comes out Medium, as shown.
+- **The rating describes the last generated password**, so it doesn't change while you move the slider.
+- **"Copied"** stays until the next password is generated. Copy does nothing before the first one.
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the Figma design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+### What I learned
 
-## Deploying your project
+**`Math.random()` isn't for passwords.** The characters come from `crypto.getRandomValues`. Taking `value % poolSize` directly would make some characters slightly more likely, so values from the incomplete last block are drawn again (rejection sampling):
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+```ts
+export const cryptoRandomIndex: RandomIndex = (max) => {
+  const limit = UINT32_RANGE - (UINT32_RANGE % max);
+  const buffer = new Uint32Array(1);
+  let value: number;
+  do {
+    crypto.getRandomValues(buffer);
+    value = buffer[0] ?? 0;
+  } while (value >= limit);
+  return value % max;
+};
+```
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+The final order is a Fisher–Yates shuffle, which makes every order equally likely.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**Pure functions, with randomness passed in.** `password.ts` has no DOM access. `generatePassword(length, sets, randomIndex)` takes the random source as an argument, defaulting to the crypto one, so it can be tested with a fixed sequence.
 
-## Create a custom `README.md`
+**The strength meter is a data attribute.** The script sets `data-level="medium"`, and one Sass loop colours the right number of bars:
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+```scss
+@each $level, $settings in $levels {
+  $colour: list.nth($settings, 1);
+  $count: list.nth($settings, 2);
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+  .strength[data-level="#{$level}"] .strength__bar:nth-child(-n + #{$count}) {
+    background-color: $colour;
+    border-color: $colour;
+  }
+}
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+**Native controls, restyled.** The slider is `<input type="range">` with its track and thumb styled for both WebKit and Firefox; the green fill comes from a `--fill` custom property the script updates. The checkboxes are real checkboxes with `appearance: none` and the supplied tick icon. Keyboard support (arrow keys, Space) comes for free.
 
-## Submitting your solution
+**Not everything should be a live region.** `<output>` would have been the natural element for the password, but it is a live region, so every new password would be read aloud. It is a paragraph instead, and a single visually hidden status line announces "New 12-character password generated. Strength: Strong" and "Password copied to clipboard".
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+### What tripped me up
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+- **The footer covered the Generate button at 200% text in Firefox.** I had given the footer `min-height: 32px`, which replaces a flex item's automatic minimum (its content height). At double text size the footer text was taller than 32px and spilled upward over the button. The cross-browser sweep caught it; removing the `min-height` fixed it.
+- **The design's spacing differs by breakpoint in small ways:** on mobile, Strength and Generate are 16px apart, not 32px, and the desktop options panel has 41px of padding at the bottom (it is a fixed 528px tall). Comparing measured boxes with the Figma frames caught both.
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the Figma design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+### Known trade-offs
 
-## Sharing your solution
+- The empty-state placeholder (`P4$5W0rD!` at 25% opacity) has a 2.08:1 contrast ratio. I kept the design's look; it is a placeholder, not content.
+- Without a visible error state, sighted users get no message when they press Generate with nothing selected; only screen readers hear the status.
 
-There are multiple places you can share your solution:
+### Continued development
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+- Unit tests for `generatePassword` and `rateStrength` with a fixed random source.
+- Test with a real screen reader (NVDA and VoiceOver), not only in scripted checks.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+### AI Collaboration
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-## Got feedback for us?
+- I chose Sass and TypeScript, keeping the design's look as the priority, and asked Claude to settle what the design leaves open. Claude read the values and states from the Figma file, made the calls listed under "Decisions the design left open", and drafted the markup, Sass, TypeScript and this README.
+- Scripted checks measured every section against the Figma frames at three widths, tested keyboard-only use and copying in Chromium, Firefox and WebKit, and ran a sweep from 320px to 1920px with zoom, landscape phones and 200% text, which caught the footer overlap.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+## Author
 
-**Have fun building!** 🚀
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
