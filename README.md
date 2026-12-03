@@ -54,7 +54,8 @@ Colours, type, spacing and every state (empty, filled, hover, copied) come from 
 - TypeScript in strict mode, compiled to ES modules, with no framework
 - The Web Crypto API (`crypto.getRandomValues`) and the Clipboard API
 - The self-hosted JetBrains Mono variable font from the starter files
-- GitHub Actions to build and deploy to GitHub Pages
+- Node's built-in test runner (`node:test`) for the password logic
+- GitHub Actions to build, test and deploy to GitHub Pages
 
 ### Running it locally
 
@@ -66,6 +67,8 @@ npm run build
 npm run serve
 ```
 
+`npm test` compiles the TypeScript and runs `tests/password.test.mjs`: 7 tests covering empty settings, length and allowed characters, every ticked set appearing, short passwords, the random index range, and the strength thresholds (including the design's 10-character example rating Medium). The deploy workflow runs them before publishing.
+
 `npm run build` compiles `scss/main.scss` to `build/css/main.css`, and `src/*.ts` to `build/js/*.js` with `tsc --target ES2022 --lib ES2022,DOM,DOM.Iterable --outDir build/js` (the same settings as `tsconfig.json`).
 
 ### Decisions the design left open
@@ -73,10 +76,10 @@ npm run serve
 - **The page opens in the design's Empty state:** length 0, nothing ticked, the dimmed `P4$5W0rD!` placeholder, and no strength rating.
 - **The slider runs from 0 to 20.** The design shows 10 at the halfway point.
 - **Nothing to generate.** With length 0 or no character type ticked, Generate leaves the password as it is and a screen-reader status says what is missing. The design has no visible error state, so I didn't add one.
-- **Every ticked type appears.** One character from each ticked set is placed first (when the length allows), then the rest come from all ticked sets, then everything is shuffled.
+- **Every ticked type appears.** One character from each ticked set is placed first, then the rest come from all ticked sets, then everything is shuffled. If the password is shorter than the number of ticked sets (say length 2 with all four ticked), not every type can fit, so every character is drawn from the whole pool. That keeps it consistent with how strength is calculated.
 - **Strength is measured in bits of entropy:** length × log2(number of possible characters). Under 28 bits is too weak, under 36 weak, under 60 medium, and 60 or more strong. The design's example, 10 characters from letters and numbers (59.5 bits), comes out Medium, as shown.
 - **The rating describes the last generated password**, so it doesn't change while you move the slider.
-- **"Copied"** stays until the next password is generated. Copy does nothing before the first one.
+- **"Copied"** stays until the next password is generated. The copy button is disabled until the first password exists; it keeps the design's green so the Empty state still matches.
 
 ### What I learned
 
@@ -97,7 +100,7 @@ export const cryptoRandomIndex: RandomIndex = (max) => {
 
 The final order is a Fisher–Yates shuffle, which makes every order equally likely.
 
-**Pure functions, with randomness passed in.** `password.ts` has no DOM access. `generatePassword(length, sets, randomIndex)` takes the random source as an argument, defaulting to the crypto one, so it can be tested with a fixed sequence.
+**Pure functions, with randomness passed in.** `password.ts` has no DOM access. `generatePassword(length, sets, randomIndex)` takes the random source as an argument, defaulting to the crypto one, so the tests pass `() => 0` to get a predictable result.
 
 **The strength meter is a data attribute.** The script sets `data-level="medium"`, and one Sass loop colours the right number of bars:
 
@@ -120,6 +123,7 @@ The final order is a Fisher–Yates shuffle, which makes every order equally lik
 ### What tripped me up
 
 - **The footer covered the Generate button at 200% text in Firefox.** I had given the footer `min-height: 32px`, which replaces a flex item's automatic minimum (its content height). At double text size the footer text was taller than 32px and spilled upward over the button. The cross-browser sweep caught it; removing the `min-height` fixed it.
+- **The first AI report caught an edge case.** With all four types ticked and a length of 1, my first version always took the character from the first ticked set, while the strength rating assumed all four were possible. Passwords shorter than the number of sets now draw from the whole pool, and a test covers it. The same report pointed out that the copy button used `aria-disabled` while still running on click, so it is now natively `disabled`, and that an `aria-labelledby` on the strength value hid the rating text from its accessible name.
 - **The design's spacing differs by breakpoint in small ways:** on mobile, Strength and Generate are 16px apart, not 32px, and the desktop options panel has 41px of padding at the bottom (it is a fixed 528px tall). Comparing measured boxes with the Figma frames caught both.
 
 ### Known trade-offs
@@ -129,7 +133,7 @@ The final order is a Fisher–Yates shuffle, which makes every order equally lik
 
 ### Continued development
 
-- Unit tests for `generatePassword` and `rateStrength` with a fixed random source.
+- Tests for the DOM side (`main.ts`), for example with Playwright, alongside the unit tests for the pure functions.
 - Test with a real screen reader (NVDA and VoiceOver), not only in scripted checks.
 
 ### AI Collaboration
