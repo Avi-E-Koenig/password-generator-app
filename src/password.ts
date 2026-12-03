@@ -47,8 +47,10 @@ function shuffle(characters: string[], randomIndex: RandomIndex): string[] {
 }
 
 /**
- * One character from each chosen set first (when the length allows), so every
- * ticked option shows up, then the rest from all chosen sets, then shuffled.
+ * One character from each chosen set first, so every ticked option shows up,
+ * then the rest from all chosen sets, then shuffled. When the password is
+ * shorter than the number of sets, not every set can appear, so all characters
+ * come from the whole pool (which is also what the strength rating assumes).
  */
 export function generatePassword(
   length: number,
@@ -58,9 +60,10 @@ export function generatePassword(
   if (length <= 0 || sets.length === 0) return "";
 
   const pool = sets.map((name) => CHARACTER_SETS[name]).join("");
-  const guaranteed = sets
-    .slice(0, length)
-    .map((name) => pick(CHARACTER_SETS[name], randomIndex));
+  const guaranteed =
+    length >= sets.length
+      ? sets.map((name) => pick(CHARACTER_SETS[name], randomIndex))
+      : [];
   const rest = Array.from({ length: length - guaranteed.length }, () =>
     pick(pool, randomIndex),
   );

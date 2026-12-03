@@ -8,7 +8,8 @@
     "build:js": "tsc --target ES2022 --lib ES2022,DOM,DOM.Iterable --outDir build/js",
     "watch:css": "sass --watch scss/main.scss build/css/main.css",
     "watch:js": "tsc --target ES2022 --lib ES2022,DOM,DOM.Iterable --outDir build/js --watch",
-    "serve": "npx browser-sync start --server --files \"index.html, build/css/*.css, build/js/*.js\""
+    "serve": "npx browser-sync start --server --files \"index.html, build/css/*.css, build/js/*.js\"",
+    "test": "npm run build:js && node --test tests/"
   },
   "devDependencies": {
     "sass": "^1.108.2",
