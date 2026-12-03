@@ -100,6 +100,8 @@ export const cryptoRandomIndex: RandomIndex = (max) => {
 
 The final order is a Fisher–Yates shuffle, which makes every order equally likely.
 
+**Three files, three jobs.** `password.ts` holds the rules (generation, entropy, rating) as pure functions. `view.ts` owns every element: it reads the settings, renders the result or the empty state, and makes announcements. `main.ts` connects them; it decides what happens on Generate and Copy without touching the DOM itself. The first AI report suggested this split once `main.ts` started updating the page from several places.
+
 **Pure functions, with randomness passed in.** `password.ts` has no DOM access. `generatePassword(length, sets, randomIndex)` takes the random source as an argument, defaulting to the crypto one, so the tests pass `() => 0` to get a predictable result.
 
 **The strength meter is a data attribute.** The script sets `data-level="medium"`, and one Sass loop colours the right number of bars:
